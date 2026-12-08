@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/app.css">
   <title>Puzzle Play</title>
+  <meta name="claude:search" content="An installable jigsaw puzzle game for phones and tablets. Pick a picture, choose how many pieces, then drag and snap the shaped pieces together on a dark green board. Players can add their own photos, zoom, tidy pieces and resume later.">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -110,6 +111,17 @@
       <div class="actions">
         <button id="againBtn" class="btn ghost">Play again</button>
         <button id="homeBtn" class="btn primary">More puzzles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM -->
+  <div id="ask" class="modal" hidden>
+    <div class="sheet win">
+      <h2 id="askMsg"></h2>
+      <div class="actions">
+        <button id="askNo" class="btn ghost">Cancel</button>
+        <button id="askYes" class="btn primary">OK</button>
       </div>
     </div>
   </div>

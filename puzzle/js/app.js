@@ -64,6 +64,16 @@ document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e =
   if (e.target === m || e.target.closest('[data-close]')) m.hidden = true;
 }));
 
+function ask(msg, yes = 'OK') {
+  $('#askMsg').textContent = msg; $('#askYes').textContent = yes;
+  openModal('#ask');
+  return new Promise(res => {
+    const done = v => { closeModal('#ask'); $('#askYes').onclick = $('#askNo').onclick = null; res(v); };
+    $('#askYes').onclick = () => done(true);
+    $('#askNo').onclick = () => done(false);
+  });
+}
+
 /* ---------- images ---------- */
 let images = [];
 const urls = [];
@@ -150,7 +160,7 @@ function renderGallery() {
 }
 
 async function removePhoto(im) {
-  if (!confirm(`Delete "${im.name}"?`)) return;
+  if (!(await ask(`Delete "${im.name}"?`, 'Delete'))) return;
   await store.deleteImage(im.id);
   ls.del(saveKey(im.id));
   for (const k of Object.keys(bests)) if (k.startsWith(im.id + ':')) delete bests[k];
@@ -196,10 +206,10 @@ async function openSetup(im) {
   openModal('#setup');
 }
 
-$('#startBtn').onclick = () => {
+$('#startBtn').onclick = async () => {
   settings.level = chosenN; saveSettings();
   const s = ls.get(saveKey(chosen.id));
-  if (s && s.n === chosenN && !confirm('Start over? Your current progress will be lost.')) return;
+  if (s && s.n === chosenN && !(await ask('Start over? Your current progress will be lost.', 'Start over'))) return;
   closeModal('#setup');
   startGame(chosen, chosenN, null);
 };
@@ -210,7 +220,8 @@ $('#resumeBtn').onclick = () => {
 
 /* ---------- game ---------- */
 let game = null;   // { im, n, puzzle, elapsed, startedAt, moves }
-let tick = null, wakeLock = null;
+let tick = null, wakeLock = null, pushed = false;
+const goBack = () => { if (pushed) history.back(); else exitGame(); };
 
 function elapsed() { return game ? game.elapsed + (game.startedAt ? performance.now() - game.startedAt : 0) : 0; }
 function pauseClock() { if (game && game.startedAt) { game.elapsed += performance.now() - game.startedAt; game.startedAt = 0; } }
@@ -230,7 +241,7 @@ async function startGame(im, n, save, push = true) {
   showScreen('game');
   const stage = $('#stage');
   stage.insertAdjacentHTML('beforeend', '<div class="loading" id="loading">Cutting pieces…</div>');
-  if (push) history.pushState({ game: true }, '');
+  if (push) { pushed = false; try { history.pushState({ game: true }, ''); pushed = true; } catch {} }
   let img;
   try { img = await loadImg(im.src); if (img.decode) await img.decode().catch(() => {}); }
   catch { $('#loading')?.remove(); toast('Could not load picture'); exitGame(); return; }
@@ -295,8 +306,8 @@ function win() {
 }
 
 $('#againBtn').onclick = () => { closeModal('#win'); const { im, n } = game; startGame(im, n, null, false); };
-$('#homeBtn').onclick = () => history.back();
-$('#backBtn').onclick = () => history.back();
+$('#homeBtn').onclick = goBack;
+$('#backBtn').onclick = goBack;
 window.addEventListener('popstate', () => { if (game) exitGame(); });
 
 /* tools */

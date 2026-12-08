@@ -148,15 +148,15 @@ export class Puzzle {
 
     const { bw, bh } = this;
     const pad = Math.max(10, Math.min(W, H) * 0.03);
-    let s = Math.sqrt(0.42 * W * H / (bw * bh));
+    let s = Math.sqrt(0.56 * W * H / (bw * bh));
     // shrink the board until the loose pieces have room around it
-    const need = this.N * (this.pw + this.m) * (this.ph + this.m) * 1.8;
-    for (let i = 0; i < 12 && (W * H) / (s * s) - bw * bh < need; i++) s *= 0.92;
+    const need = this.N * (this.pw + this.m) * (this.ph + this.m) * 1.15;
+    for (let i = 0; i < 6 && (W * H) / (s * s) - bw * bh < need; i++) s *= 0.92;
     if (W / H > 1.25 * (bw / bh)) {           // wide screen: board on the left
-      s = Math.min(s, (H - 2 * pad) / bh, (W * 0.68) / bw);
+      s = Math.min(s, (H - 2 * pad) / bh, (W * 0.76) / bw);
       this.bo = { x: pad, y: (H - bh * s) / 2 };
     } else {                                   // tall screen: board on top
-      s = Math.min(s, (W - 2 * pad) / bw, (H * 0.6) / bh);
+      s = Math.min(s, (W - 2 * pad) / bw, (H * 0.66) / bh);
       this.bo = { x: (W - bw * s) / 2, y: pad };
     }
     this.bs = s;

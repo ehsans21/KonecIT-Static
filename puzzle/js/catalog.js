@@ -3,5 +3,4 @@
 // VERSION in sw.js so installed devices download it.
 export const BUILTIN = [
   { id: 'autumn-cottage', name: 'Autumn Cottage', src: 'images/autumn-cottage.jpg', thumb: 'images/autumn-cottage-thumb.jpg' },
-  { id: 'jungle-adventure', name: 'Jungle Adventure', src: 'images/jungle-adventure.jpg', thumb: 'images/jungle-adventure-thumb.jpg' },
 ];

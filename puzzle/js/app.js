@@ -367,7 +367,8 @@ function confetti() {
 
 /* ---------- install ---------- */
 let deferred = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
+const framed = (() => { try { return window.self !== window.top; } catch { return true; } })();
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (framed) return; deferred = e; $('#installBtn').hidden = false; });
 $('#installBtn').onclick = async () => {
   if (!deferred) return;
   deferred.prompt();
@@ -377,7 +378,7 @@ $('#installBtn').onclick = async () => {
 window.addEventListener('appinstalled', () => { $('#installBtn').hidden = true; toast('Installed! Find Puzzle Play on your home screen'); });
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-if (isIOS && !standalone && !ls.get('pp.iosHint')) $('#iosHint').hidden = false;
+if (!framed && isIOS && !standalone && !ls.get('pp.iosHint')) $('#iosHint').hidden = false;
 document.querySelector('[data-close-hint]').onclick = () => { $('#iosHint').hidden = true; ls.set('pp.iosHint', 1); };
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {

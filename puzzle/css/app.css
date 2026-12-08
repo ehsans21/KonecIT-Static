@@ -1,11 +1,11 @@
 :root {
-  --bg: #0e241d;
-  --bg2: #18392e;
+  --bg: #17181b;
+  --bg2: #2a2c30;
   --surface: rgba(255, 255, 255, .07);
   --surface2: rgba(255, 255, 255, .12);
   --line: rgba(255, 255, 255, .14);
   --text: #f4f1e8;
-  --muted: #a9bdb3;
+  --muted: #a6a8ad;
   --accent: #f5b53d;
   --accent2: #ff8a3d;
   --good: #7bd88f;
@@ -24,7 +24,7 @@ html, body { height: 100%; margin: 0; }
 body {
   background:
     radial-gradient(1200px 600px at 85% -10%, rgba(245, 181, 61, .16), transparent 60%),
-    radial-gradient(900px 600px at -10% 110%, rgba(123, 216, 143, .12), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(255, 255, 255, .05), transparent 60%),
     linear-gradient(160deg, var(--bg2), var(--bg));
   background-attachment: fixed;
   overflow: hidden;
@@ -148,14 +148,14 @@ h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); letter-spacing: .2px; }
 /* ---------- modals ---------- */
 .modal {
   position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
-  background: rgba(5, 15, 12, .6); backdrop-filter: blur(6px);
+  background: rgba(8, 8, 10, .6); backdrop-filter: blur(6px);
   animation: fade .2s ease;
   padding: 16px;
 }
 .modal[hidden] { display: none; }
 .sheet {
   position: relative; width: min(520px, 100%); max-height: 100%; overflow-y: auto;
-  background: linear-gradient(180deg, #1e4236, #142f26); border: 1px solid var(--line);
+  background: linear-gradient(180deg, #303236, #222327); border: 1px solid var(--line);
   border-radius: 26px; padding: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
 }
 @media (max-width: 600px) and (orientation: portrait) {
@@ -200,7 +200,7 @@ h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); letter-spacing: .2px; }
 .toast {
   position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); z-index: 40;
   transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
-  background: rgba(10, 25, 20, .92); border: 1px solid var(--line); padding: 12px 18px; border-radius: 14px;
+  background: rgba(20, 20, 22, .92); border: 1px solid var(--line); padding: 12px 18px; border-radius: 14px;
   font-weight: 700; transition: all .25s ease; max-width: 90vw; text-align: center;
 }
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
